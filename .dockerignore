@@ -1,0 +1,8 @@
+node_modules
+output
+.git
+.opencode
+*.log
+captcha.png
+# config.json TIDAK ikut ke image — di-mount dari host (berisi rahasia)
+config.json

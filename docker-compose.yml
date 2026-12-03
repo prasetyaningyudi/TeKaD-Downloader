@@ -1,0 +1,15 @@
+services:
+  tkd:
+    build: .
+    container_name: tkd-downloader
+    ports:
+      - "3500:3500"
+    volumes:
+      # config.json di-mount rw (agar panel Jadwal bisa menyimpan lewat UI)
+      - ./config.json:/app/config.json
+      # hasil download tetap terlihat di folder output/ host
+      - ./output:/app/output
+    environment:
+      TZ: Asia/Jakarta
+      HEADLESS: "true"   # wajib di container (tanpa display)
+    restart: unless-stopped

@@ -34,6 +34,21 @@ npm run cli
 ```
 Captcha otomatis; kalau gagal, gambar captcha dibuka lalu ketik di terminal.
 
+## Deploy di Docker
+
+```bash
+docker compose up -d --build
+```
+
+- Buka **http://localhost:3500** (UI hanya untuk monitoring — jadwal jalan tanpa membuka browser)
+- `config.json` di-**mount dari host** (tidak ikut ke image, aman dari rahasia bocor ke registry) — edit langsung di host, tanpa rebuild
+- `output/` host juga di-mount, file download tetap terlihat di folder lokal
+- Container `restart: unless-stopped` → otomatis nyala lagi kalau komputer reboot
+- `TZ=Asia/Jakarta` agar jadwal sesuai WIB; `HEADLESS=true` wajib (container tanpa display)
+- Stop: `docker compose down`
+
+> Syarat: Docker Desktop / Docker Engine terpasang. Image base `mcr.microsoft.com/playwright:v1.65.2-noble` (~2 GB pertama kali).
+
 ## Penjadwalan
 
 Jalankan otomatis tanpa klik tombol — atur dari **panel Jadwal** di UI, atau edit langsung `config.json`:

@@ -12,7 +12,10 @@ export function loadConfig() {
   for (const name of candidates) {
     const p = path.resolve(name);
     if (fs.existsSync(p)) {
-      return JSON.parse(fs.readFileSync(p, 'utf8'));
+      const cfg = JSON.parse(fs.readFileSync(p, 'utf8'));
+      // Override via env: HEADLESS=true/false (dipakai Docker agar selalu headless)
+      if (process.env.HEADLESS) cfg.headless = process.env.HEADLESS !== 'false';
+      return cfg;
     }
   }
   throw new Error('config.json tidak ditemukan.');
