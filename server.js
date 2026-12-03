@@ -6,7 +6,7 @@ import { runFlow, loadConfig } from './src/main.js';
 import { startScheduler, restartScheduler, getNextRun, describe } from './src/scheduler.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3500;
 const CONFIG_PATH = path.resolve('config.json');
 
 const app = express();

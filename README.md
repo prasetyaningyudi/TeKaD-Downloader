@@ -22,7 +22,7 @@ Login ke OMSPAN-TKD (spanint.kemenkeu.go.id) lalu download data Excel — ada **
    npm start
    ```
 
-4. Buka **http://localhost:3000**
+4. Buka **http://localhost:3500** (port bisa diubah via env `PORT`)
    - Klik **Jalankan** → captcha **diisi otomatis** → login → filter → download → email otomatis
    - Log tampil live; file ada di `output/`
    - Panel **Jadwal** di kiri untuk atur jalan otomatis (lihat di bawah)
