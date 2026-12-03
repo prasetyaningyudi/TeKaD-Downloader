@@ -1,0 +1,9 @@
+node_modules/
+output/
+config.local.json
+*.log
+captcha.png
+
+# rahasia — jangan di-commit
+config.json
+.opencode/
